@@ -25,6 +25,7 @@ export default function Dock() {
   const [hover, setHover] = useState(false)
   const [pinned, setPinned] = useState(false)
   const open = hover || pinned
+  const [hidden, setHidden] = useState(false)
   const loc = useLocation()
   const wrap = useRef(null)
   const timer = useRef(null)
@@ -38,6 +39,31 @@ export default function Dock() {
     document.addEventListener('pointerdown', onDoc)
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDoc) }
   }, [])
+
+  // hide on scroll down, show on scroll up
+  const lastY = useRef(0)
+  const openRef = useRef(false)
+  openRef.current = open
+  useEffect(() => {
+    lastY.current = window.scrollY
+    let ticking = false
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        const y = Math.max(0, window.scrollY)
+        const dy = y - lastY.current
+        if (y < 60) setHidden(false)
+        else if (dy > 6 && !openRef.current) setHidden(true)
+        else if (dy < -6) setHidden(false)
+        if (Math.abs(dy) > 6) lastY.current = y
+        ticking = false
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  useEffect(() => { setHidden(false) }, [loc.pathname])
 
   const hoverIn = () => { clearTimeout(timer.current); if (!compact && window.matchMedia('(hover: hover)').matches) setHover(true) }
   const hoverOut = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setHover(false), 140) }
@@ -65,7 +91,7 @@ export default function Dock() {
       </NavLink>
     )
     return (
-      <header className="dock-wrap is-compact" ref={wrap}>
+      <header className={`dock-wrap is-compact ${hidden && !open ? 'is-hidden' : ''}`} ref={wrap}>
         <nav className="dock" aria-label="Main">
           {brand}
           <button
@@ -113,7 +139,7 @@ export default function Dock() {
     </NavLink>
   )
   return (
-    <header className="dock-wrap" ref={wrap}>
+    <header className={`dock-wrap ${hidden && !open ? 'is-hidden' : ''}`} ref={wrap}>
       <nav className="dock" aria-label="Main">
         {brand}
         <span className="dk-sep" />

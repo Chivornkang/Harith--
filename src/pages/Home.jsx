@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useApp } from '../ctx'
 import { useSEO } from '../hooks'
-import { CATEGORIES, PORTRAITS, PROFILE, photosOf } from '../data/photos'
+import { CATEGORIES, PORTRAITS, profile, photosOf } from '../data/photos'
 import { PRODUCTS } from '../data/products'
 import { EMAIL, TELEGRAM, SOCIALS } from '../data/contact'
 import Hero from '../components/Hero'
@@ -65,7 +65,7 @@ export default function Home() {
         <SectionHead eyebrow="04" title={t.sections.aboutTitle} to="/about" toLabel={t.sections.seeMore} />
         <Reveal className="about-teaser">
           <Link to="/about" className="about-photo">
-            <Img srcs={[PROFILE[1].local, PROFILE[1].remote, PORTRAITS[0]?.full]} alt="Harith P. Sothik" />
+            <Img srcs={[profile(1).local, profile(1).remote, PORTRAITS[0]?.full]} alt="Harith P. Sothik" />
           </Link>
           <div>
             <h3>{t.about.role}</h3>

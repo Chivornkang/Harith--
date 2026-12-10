@@ -15,7 +15,8 @@ npm run preview    # test the production build (+ offline mode)
 Push to GitHub and import the repo in Vercel (framework: Vite). `vercel.json` already handles page refresh on /works, /shop …
 Then set your real domain in: `index.html`, `public/sitemap.xml`, `public/robots.txt`, `src/hooks.js` (SITE).
 
-## Make it fully offline (recommended before deploying)
+## Optional: bundle the old online photos
+(only needed for folders you leave empty)
 Photos currently load from the harithsothik.com image CDN and are cached after the first view.
 To bundle them inside the site:
 ```bash
@@ -24,10 +25,17 @@ npm run build
 ```
 The script lists any image that fails to download.
 
-## Your photos
-- Profile photos: put `harith-1.jpg`, `harith-2.jpg`, `harith-3.jpg` in `public/images/` (the Facebook links expire, local files are used first).
-- Link preview image: add `public/images/og.jpg` (1200×630).
-- Works photos: `src/data/photos.js`. Prewedding and Family are one gallery on the old site, so they are split 3/3 — move ids between the arrays.
+## Your photos (local folders)
+Put photos in `public/images/<folder>/` — any file names, shown in number order:
+
+```
+public/images/profile/      profile1.png  profile2.png  profile3.png …   (hero, home, about)
+public/images/prewedding/   prewedding1.jpg  prewedding2.jpg …
+public/images/family/  kol/  outdoor/  event/  graduation/  portrait/
+public/images/og.jpg        1200x630 link-preview image (optional)
+```
+jpg, png, webp and avif all work (JPG/WebP ~1800px wide is fastest). The dev server reloads when you add files.
+An empty folder falls back to the old online photos. Everything in `public/images` is cached for offline use.
 
 ## Edit content
 - Text (EN/KH): `src/i18n.js`

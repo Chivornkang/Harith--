@@ -1,6 +1,6 @@
 import { useApp } from '../ctx'
 import { useSEO } from '../hooks'
-import { PROFILE, PORTRAITS } from '../data/photos'
+import { profile, PORTRAITS } from '../data/photos'
 import { TELEGRAM, EMAIL } from '../data/contact'
 import Img from '../components/Img'
 import Icon from '../components/Icon'
@@ -15,12 +15,12 @@ export default function About() {
       <div className="wrap about">
         <Reveal className="about-media">
           <div className="fx">
-            <Img srcs={[PROFILE[0].local, PROFILE[0].remote, PORTRAITS[1]?.full]} alt="Harith P. Sothik, photographer" eager />
+            <Img srcs={[profile(0).local, profile(0).remote, PORTRAITS[1]?.full]} alt="Harith P. Sothik, photographer" eager />
             <i className="c tl" /><i className="c tr" /><i className="c bl" /><i className="c br" />
             <span className="fx-tag">f/1.8 · 1/250 · ISO 100</span>
           </div>
           <div className="fx fx-small">
-            <Img srcs={[PROFILE[2].local, PROFILE[2].remote, PORTRAITS[2]?.full]} alt="Harith behind the camera" />
+            <Img srcs={[profile(2).local, profile(2).remote, PORTRAITS[2]?.full]} alt="Harith behind the camera" />
           </div>
         </Reveal>
 

@@ -2,6 +2,7 @@
 // Full URL = BASE + id + '=w<width>'. Run `npm run fetch-images` to download them
 // into /public/photos so the whole site works offline without the CDN.
 import localMap from './localMap.json'
+import manifest from 'virtual:photos'
 
 const BASE = 'https://lh7-us.googleusercontent.com/sitesv-images-rt/'
 
@@ -84,24 +85,23 @@ const IDS = {
   ],
 }
 
-// Profile photos (put your own files in /public/images/ to override the remote links)
-export const PROFILE = [
-  {
-    local: '/images/harith-1.jpg',
-    remote:
-      'https://scontent.fpnh18-4.fna.fbcdn.net/v/t39.30808-6/646063846_4343789152529796_8011258921489418237_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1152&ctp=s2048x1152&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=86c6b0&_nc_eui2=AeEWsisPx4ezi6EKgk8ybra-fHl1p9E-mTJ8eXWn0T6ZMoQ-BdMHUznVL7LkkWMcplIaVtCdj9QOdkqdtudzMi4f&_nc_ohc=vYDwHt3X5h8Q7kNvwG5sySN&_nc_oc=AdoOiV0E7J07pbN-mVcESZl59VSnrXy_37A3AJMo4i6lZMcqxF5ZrAe4VOqaUzIHidM&_nc_zt=23&_nc_ht=scontent.fpnh18-4.fna&_nc_gid=8iRQQvmQYH47W4UmYrrDjA&_nc_ss=7b3a8&oh=00_AQUe_JQE3VoXo8cu1dlKEZGlQz0mXw5PUL2bF24XaZHIrg&oe=6B1F7C38',
-  },
-  {
-    local: '/images/harith-2.jpg',
-    remote:
-      'https://scontent.fpnh5-5.fna.fbcdn.net/v/t39.30808-6/509426380_4092743044301076_5911826849681303765_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1080&ctp=s2048x1080&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEAf0AHbK4xDGGlZlqGjmYE9pU41_HB6-H2lTjX8cHr4bOZdRdaHknIoHTVfd1wsixwxThOIb6A3B8_ha5sAh5-&_nc_ohc=NcR_8S2JIdwQ7kNvwGXzXGt&_nc_oc=Ado7FyHyY4klYsMgNSgPSyUkXA8ygi45KkA56oiwup3PjDrGV5Ah1dhN3Ho89HdQvOo&_nc_zt=23&_nc_ht=scontent.fpnh5-5.fna&_nc_gid=iiJ8SaujasTLY8ltjFcl_w&_nc_ss=7b3a8&oh=00_AQVTZGtM_Eyc9MeZiED-1n_EUeRb3WH6gB8OI2T2m_T_OA&oe=6B1F82C4',
-  },
-  {
-    local: '/images/harith-3.jpg',
-    remote:
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4d8SL-myV_9vn9jPiTTNV0AJNUSdz2rKX9PyZJfAD0w&s',
-  },
+// ── Photos live in public/images/<folder>/ (profile, prewedding, family, kol, outdoor, event, graduation, portrait).
+// Any file names work (profile1.png, profile2.png …); they are sorted by number. If a folder is empty the
+// site falls back to the original online photos so it is never blank.
+const local = (folder) => manifest[folder] || []
+
+const REMOTE_PROFILE = [
+  'https://scontent.fpnh18-4.fna.fbcdn.net/v/t39.30808-6/646063846_4343789152529796_8011258921489418237_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1152&ctp=s2048x1152&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=86c6b0&_nc_eui2=AeEWsisPx4ezi6EKgk8ybra-fHl1p9E-mTJ8eXWn0T6ZMoQ-BdMHUznVL7LkkWMcplIaVtCdj9QOdkqdtudzMi4f&_nc_ohc=vYDwHt3X5h8Q7kNvwG5sySN&_nc_oc=AdoOiV0E7J07pbN-mVcESZl59VSnrXy_37A3AJMo4i6lZMcqxF5ZrAe4VOqaUzIHidM&_nc_zt=23&_nc_ht=scontent.fpnh18-4.fna&_nc_gid=8iRQQvmQYH47W4UmYrrDjA&_nc_ss=7b3a8&oh=00_AQUe_JQE3VoXo8cu1dlKEZGlQz0mXw5PUL2bF24XaZHIrg&oe=6B1F7C38',
+  'https://scontent.fpnh5-5.fna.fbcdn.net/v/t39.30808-6/509426380_4092743044301076_5911826849681303765_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1080&ctp=s2048x1080&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEAf0AHbK4xDGGlZlqGjmYE9pU41_HB6-H2lTjX8cHr4bOZdRdaHknIoHTVfd1wsixwxThOIb6A3B8_ha5sAh5-&_nc_ohc=NcR_8S2JIdwQ7kNvwGXzXGt&_nc_oc=Ado7FyHyY4klYsMgNSgPSyUkXA8ygi45KkA56oiwup3PjDrGV5Ah1dhN3Ho89HdQvOo&_nc_zt=23&_nc_ht=scontent.fpnh5-5.fna&_nc_gid=iiJ8SaujasTLY8ltjFcl_w&_nc_ss=7b3a8&oh=00_AQVTZGtM_Eyc9MeZiED-1n_EUeRb3WH6gB8OI2T2m_T_OA&oe=6B1F82C4',
+  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4d8SL-myV_9vn9jPiTTNV0AJNUSdz2rKX9PyZJfAD0w&s',
 ]
+
+const localProfile = local('profile')
+export const PROFILE = localProfile.length
+  ? localProfile.map((u) => ({ local: u }))
+  : REMOTE_PROFILE.map((r) => ({ remote: r }))
+/** safe accessor: wraps around if there are fewer profile photos than slots */
+export const profile = (k) => PROFILE[k % PROFILE.length]
 
 // stable short key for the local-download map
 export const keyOf = (id) => {
@@ -115,7 +115,9 @@ const urlFor = (id, w) => localMap[keyOf(id)] || `${BASE}${id}=w${w}`
 export const CATEGORIES = ['prewedding', 'family', 'kol', 'outdoor', 'event', 'graduation']
 
 export const photosOf = (cat) =>
-  (IDS[cat] || []).map((id, i) => ({
+  local(cat).length
+    ? local(cat).map((u, i) => ({ id: u, cat, n: i + 1, thumb: u, full: u }))
+    : (IDS[cat] || []).map((id, i) => ({
     id,
     cat,
     n: i + 1,

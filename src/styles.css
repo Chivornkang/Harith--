@@ -73,6 +73,8 @@ img { max-width: 100%; }
 
 /* ───────── dock menu (top center, solid — no glass) ───────── */
 .dock-wrap { position: fixed; top: 12px; left: 0; right: 0; z-index: 60; display: flex; justify-content: center; pointer-events: none; padding-inline: 8px; }
+.dock-wrap { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.dock-wrap.is-hidden { transform: translateY(-130%); }
 .dock {
   pointer-events: auto; display: flex; align-items: center; gap: 2px; padding: 5px; max-width: 100%;
   background: var(--bg); border: 1px solid var(--line); border-radius: var(--r);
@@ -396,6 +398,23 @@ html[lang='km'] .footer h4 { text-transform: none; letter-spacing: 0; font-size:
   .two { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
+  /* phone hero: viewfinder at about half size so the title and buttons are visible without scrolling */
+  .hero { padding-top: 84px; gap: 14px; padding-bottom: 36px; }
+  .vf { width: min(52vw, 210px); max-height: none; }
+  .vf-hud { font-size: .5rem; }
+  .vf-hud .c { width: 12px; height: 12px; }
+  .vf-hud .tl, .vf-hud .tr { top: 8px; } .vf-hud .bl, .vf-hud .br { bottom: 8px; }
+  .vf-hud .tl, .vf-hud .bl { left: 8px; } .vf-hud .tr, .vf-hud .br { right: 8px; }
+  .hud-top { top: 10px; left: 26px; right: 26px; }
+  .hud-bot { bottom: 10px; left: 24px; right: 24px; gap: 2px; }
+  .hud-bot .ev, .hud-bot span:last-child, .bat { display: none; }
+  .focus { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+  .shutter { margin-top: 12px; width: 48px; height: 48px; }
+  .shutter i { width: 28px; height: 28px; }
+  .shutter-tip { display: none; }
+  .kicker { margin-bottom: 10px; }
+  .hero-title { font-size: clamp(3rem, 16vw, 4.4rem); }
+  .hero-sub { margin: 14px 0 18px; font-size: .98rem; }
   .contact-grid { gap: 10px; }
   .ct-main { min-height: 160px; padding: 16px 14px; }
   .ct-icon { width: 44px; height: 44px; }
