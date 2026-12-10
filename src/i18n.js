@@ -77,7 +77,7 @@ export const dict = {
       p1: 'I combine a Computer Science background with a passion for visual storytelling. From designing websites to producing full-scale photo shoots, I specialize in creating innovative content that bridges the gap between technical skill and artistic vision.',
       p2: 'Most of my work is people: couples, families, creators and brands in Cambodia. Between shoots I share what I learn about editing, color and sound.',
       skills: 'What I do',
-      skillList: ['Photography', 'Content production', 'Color grading & LUTs', 'Audio editing'],
+      skillList: ['Photography', 'Content production', 'Color grading & LUTs', 'Audio editing', 'Web design'],
       tutorialsTitle: 'Tutorials & editing tips',
       tutorialsText: 'Short lessons on color grading, LUTs and audio editing.',
       watch: 'Watch on TikTok',

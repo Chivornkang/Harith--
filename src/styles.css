@@ -151,7 +151,7 @@ html[lang='km'] .hero-title { font-size: clamp(3rem, 9vw, 7rem); line-height: 1.
   box-shadow: 0 40px 70px -30px var(--shadow);
 }
 .vf-photo { animation: develop 1s ease both; }
-@keyframes develop { from { filter: brightness(.3) grayscale(1); } to { filter: none; } }
+@keyframes develop { from { filter: brightness(.35); } to { filter: none; } }
 .vf-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 3; }
 .vf-flash.go { animation: shot .5s ease-out; }
 @keyframes shot { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
@@ -192,8 +192,8 @@ html[lang='km'] .shutter-tip { text-transform: none; letter-spacing: 0; font-siz
 
 .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .cat-card { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r); background: var(--surface); }
-.cat-card .img img { transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .6s; filter: grayscale(.9); }
-.cat-card:hover .img img { transform: scale(1.06); filter: none; }
+.cat-card .img img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.cat-card:hover .img img { transform: scale(1.06); }
 .cat-info { position: absolute; inset: auto 0 0 0; padding: 40px 16px 16px; color: #fff; display: flex; flex-direction: column; gap: 2px; background: linear-gradient(to top, rgba(0,0,0,.78), transparent); }
 .cat-info b { font-size: 1.1rem; font-weight: 600; }
 .cat-info small { opacity: .75; font-size: .8rem; }
